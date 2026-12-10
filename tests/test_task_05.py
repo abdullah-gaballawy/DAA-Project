@@ -1,16 +1,18 @@
-"""Task 05 solver acceptance tests. Replace with REAL assertions after implementation."""
 import pytest
 from eed461.tasks.task_05_knights import seatKnights
+from eed461.validators import validate_knight_seating
 
-@pytest.mark.skip(reason="Task 05 Dynamic Programming implementation is not written yet")
-def test_task_05_normal_case():
-    # Call seatKnights(...) with an executable known-normal input and assert real output.
-    raise AssertionError("Add a real task-specific test and remove @pytest.mark.skip")
 
-@pytest.mark.skip(reason="Task 05 implementation is not written yet")
-def test_task_05_boundary_case():
-    raise AssertionError("Add a real boundary test and remove @pytest.mark.skip")
+@pytest.mark.parametrize('matrix', [
+    ['011','101','110'],
+    ['0110','1011','1101','0110'],
+    ['01111','10110','11011','11101','10110'],
+])
+def test_cpp_demo_examples(matrix):
+    friends = [[c == '1' for c in row] for row in matrix]
+    assert validate_knight_seating(friends, seatKnights(len(friends), friends))
 
-@pytest.mark.skip(reason="Task 05 implementation is not written yet")
-def test_task_05_third_case():
-    raise AssertionError("Add a real third test and remove @pytest.mark.skip")
+
+def test_no_cycle():
+    f = [[False, True, False], [True, False, True], [False, True, False]]
+    assert seatKnights(3, f) == []

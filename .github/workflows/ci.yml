@@ -1,9 +1,9 @@
-name: Scaffold checks (NOT algorithm certification)
+name: Algorithm verification
 on:
   push:
   pull_request:
 jobs:
-  python-checks:
+  verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -14,7 +14,9 @@ jobs:
         run: python -m pip install -e '.[dev]'
       - name: Compile Python
         run: python -m compileall -q src tests scripts
-      - name: Run checks and example tests
+      - name: Run algorithm tests
         run: python -m pytest -q
-      - name: Reminder
-        run: echo 'Green checks do NOT mean pending task implementations are complete. Review skipped tests.'
+      - name: Check original C++ programs
+        run: python scripts/check_cpp.py
+      - name: Structural submission preflight
+        run: python scripts/check_submission.py --strict
