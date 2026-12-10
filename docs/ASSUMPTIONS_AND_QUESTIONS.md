@@ -4,7 +4,7 @@ These are interpretation decisions, **not corrections to the assignment**. Keep 
 
 1. **Coin Removal:** `flips` is interpreted as the chronological **removed coin indices** (zero-based), not literal flip events. Each removal flips immediate ORIGINAL neighbor positions that are still present. Gaps never close. Resolve output-name ambiguity with your team.
 2. **Domino Tiling:** the PDF says `dominoes: (row,col)[]`, but one domino covers **two** cells. This starter represents each domino as `((r1,c1),(r2,c2))`. Need a final agreement on output format. The two missing cells must be distinct, in-bounds, and opposite chessboard colors.
-3. **Security Switches:** all toggle positions are represented by zero-based indices; the rightmost is `n-1`. A valid sequence is not necessarily optimal - a minimality argument is separately required.
+3. **Security Switches:** all toggle positions are represented by one-based indices; the rightmost is `n`. A valid sequence is not necessarily optimal - a minimality argument is separately required.
 4. **Point Coloring:** color outputs are `'B'` and `'W'`; original point order is preserved. All points must be distinct.
 5. **King Arthur:** the PDF says each knight is friends with at least half of all `n` knights; clarify interpretation of self-friendship and whether the guarantee uses floor/ceiling. The solver checks only friendships between distinct knights.
 6. **Killing Squares:** `(row,col)` alone cannot uniquely identify the toothpick segment since both horizontal and vertical segments occur. This starter uses a `Toothpick(orientation,row,col)` representation. Exact minimality is an explicit requirement, not just breaking each square.

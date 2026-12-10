@@ -46,13 +46,13 @@ def validate_dominoes(n:int, missing1:tuple[int,int], missing2:tuple[int,int], d
 
 
 def validate_switch_toggles(n:int, toggles:list[int]) -> bool:
+    """Replay the Task03 one-based switch numbering."""
     if n < 1: return False
     on=[True]*n
-    for idx in toggles:
-        if not isinstance(idx,int) or not 0 <= idx<n:
-            return False
-        if idx!=n-1 and not (on[idx+1] and not any(on[idx+2:])):
-            return False
+    for position in toggles:
+        if type(position) is not int or not 1 <= position <= n: return False
+        idx=position-1
+        if idx!=n-1 and not (on[idx+1] and not any(on[idx+2:])): return False
         on[idx]=not on[idx]
     return not any(on)
 

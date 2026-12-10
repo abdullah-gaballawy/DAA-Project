@@ -45,7 +45,8 @@ def tileTromino(n: int, missingRow: int, missingCol: int) -> list[Tromino]:
         color[i] = -1
         return False
 
-    paint(0)
+    if not paint(0):
+        raise RuntimeError("No valid three-color assignment found")
     return [Tromino(t, k) for t, k in zip(tiles, color)]
 
 

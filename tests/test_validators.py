@@ -20,9 +20,10 @@ def test_domino_checker():
 
 
 def test_switch_checker():
-    assert validate_switch_toggles(1,[0])
-    assert validate_switch_toggles(2,[0,1])
-    assert not validate_switch_toggles(2,[0])
+    assert validate_switch_toggles(1,[1])
+    assert validate_switch_toggles(2,[1,2])
+    assert not validate_switch_toggles(2,[1])
+    assert not validate_switch_toggles(1,[0])
 
 
 def test_point_balancing_checker():

@@ -1,16 +1,24 @@
-"""Task 01 solver acceptance tests. Replace with REAL assertions after implementation."""
+from itertools import product
 import pytest
 from eed461.tasks.task_01_coin_removal import removeCoins
+from eed461.validators import validate_coin_sequence
 
-@pytest.mark.skip(reason="Task 01 Greedy implementation is not written yet")
-def test_task_01_normal_case():
-    # Call removeCoins(...) with an executable known-normal input and assert real output.
-    raise AssertionError("Add a real task-specific test and remove @pytest.mark.skip")
 
-@pytest.mark.skip(reason="Task 01 implementation is not written yet")
-def test_task_01_boundary_case():
-    raise AssertionError("Add a real boundary test and remove @pytest.mark.skip")
+@pytest.mark.parametrize('row,expected', [('H', True), ('T', False), ('HTHHT', True), ('HH', False)])
+def test_examples(row, expected):
+    possible, order = removeCoins(len(row), list(row))
+    assert possible == expected
+    assert validate_coin_sequence(list(row), order) if possible else order == []
 
-@pytest.mark.skip(reason="Task 01 implementation is not written yet")
-def test_task_01_third_case():
-    raise AssertionError("Add a real third test and remove @pytest.mark.skip")
+
+def test_exhaustive_small_rows():
+    for n in range(1, 10):
+        for row in product('HT', repeat=n):
+            possible, order = removeCoins(n, list(row))
+            assert possible == (row.count('H') % 2 == 1)
+            assert validate_coin_sequence(list(row), order) if possible else order == []
+
+
+def test_invalid_row():
+    with pytest.raises(ValueError):
+        removeCoins(1, ['X'])

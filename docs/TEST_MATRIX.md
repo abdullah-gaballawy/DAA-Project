@@ -1,18 +1,16 @@
-# Mandatory test evidence matrix (fill with actual results)
+# Test evidence matrix
 
-Each task requires **at least 3 test cases with inputs and screenshots of program outputs**. The examples folder contains draft INPUT records, not known answers.
+The [consolidated report](../report/Final_Report.pdf) contains captured examples from the earlier source review. The executable tests in this integrated tree should be run separately; no results are asserted until execution.
 
-| Task | Case A (normal) | Case B (edge) | Case C (impossible / stress) | Evidence location | Status |
-|---|---|---|---|---|---|
-| 01 | [input] | [input] | [input] | `report/assets/screenshots/task_01/` | NOT RUN |
-| 02 | [input] | [input] | [input] | `report/assets/screenshots/task_02/` | NOT RUN |
-| 03 | [input] | [input] | [input] | `report/assets/screenshots/task_03/` | NOT RUN |
-| 04 | [input] | [input] | [input] | `report/assets/screenshots/task_04/` | NOT RUN |
-| 05 | [input] | [input] | [input] | `report/assets/screenshots/task_05/` | NOT RUN |
-| 06 | [input] | [input] | [input] | `report/assets/screenshots/task_06/` | NOT RUN |
-| 07 | [input] | [input] | [input] | `report/assets/screenshots/task_07/` | NOT RUN |
-| 08 | [input] | [input] | [input] | `report/assets/screenshots/task_08/` | NOT RUN |
+| Task | Main test coverage | Executable evidence |
+|---|---|---|
+| 01 | H, T, HTHHT, HH; exhaustive binary rows through length 9 | `tests/test_task_01.py`; original C++ smoke checks |
+| 02 | 2x2, 4x4, impossible 3x3 | `tests/test_task_02.py` |
+| 03 | 1, 3 and 4 switches; legal replay | `tests/test_task_03.py` |
+| 04 | Line/grid/cycle cases, 200 seeded random inputs, invalid input | `tests/test_task_04.py` |
+| 05 | Three C++ demo matrices; impossible path graph | `tests/test_task_05.py`; original C++ demo checks |
+| 06 | n=1..4, all squares broken, small brute-force oracle | `tests/test_task_06.py` |
+| 07 | Exhaustive abstract simulation, invalid and impossible inputs | `tests/test_task_07.py`; `docs/task07/` |
+| 08 | 4x4, 8x8, 16x16; all holes on 4x4; geometry and color | `tests/test_task_08.py` |
 
-## Evidence convention
-
-Name screenshot files `task_XX_case_A.png`, `task_XX_case_B.png`, `task_XX_case_C.png`. Capture the complete input and actual output in each screenshot. Prefer one extra failure / impossibility case where applicable. Refer to each image in the report.
+Run `python -m pytest -q` and `python scripts/check_cpp.py`. GitHub Actions runs both. The original report's review notes remain historical; full mathematical correctness, recording access, and presentation timing require independent review.
